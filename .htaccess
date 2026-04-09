@@ -1,0 +1,69 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # =======================
+  # Redirecciones base (ajustadas)
+  # =======================
+
+  # SOLO redirige /index.php ? /
+  # (pero no cuando la petición ya es "/")
+  RewriteCond %{THE_REQUEST} \s/index\.php[\s?] [NC]
+  RewriteRule ^index\.php$ / [L,R=301]
+
+  # Redirige www ? sin www
+  RewriteCond %{HTTP_HOST} ^www\.clasesnatacion\.es$ [NC]
+  RewriteRule ^(.*)$ https://clasesnatacion.es/$1 [L,R=301]
+
+  # Fuerza HTTPS (solo si no lo está)
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # =======================
+  # Evitar bucles al index
+  # =======================
+  DirectoryIndex index.php
+</IfModule>
+
+# =======================
+# REDIRECCIONES SEO
+# =======================
+Redirect 301 /clases-natacion-barajas.html /
+Redirect 301 /clases-natacion-barrio-salamanca.html /
+Redirect 301 /clases-natacion-chamartin.html /
+Redirect 301 /clases-natacion-ciudad-lineal.html /
+Redirect 301 /clases-natacion-delicias.html /
+Redirect 301 /clases-natacion-hortaleza.html /
+Redirect 301 /clases-natacion-mendez-alvaro.html /
+Redirect 301 /clases-natacion-moncloa-aravaca.html /
+Redirect 301 /clases-natacion-moratalaz.html /
+Redirect 301 /clases-natacion-retiro.html /
+Redirect 301 /clases-natacion-san-blas-canillejas.html /
+Redirect 301 /clases-natacion-tetuan.html /
+Redirect 301 /clases-natacion-vallecas.html /
+Redirect 301 /clases-natacion-vicalvaro.html /
+Redirect 301 /clases-natacion-villa-vallecas.html /
+Redirect 301 /clases-natacion-villaverde.html /
+Redirect 301 /clases-de-natacion-en-grupo.php /
+RedirectMatch 301 ^/precios-clases-natacion-madrid/?$ /precios-clases-natacion-madrid.php
+RedirectMatch 301 ^/quienes-somos/?$ /quienes-somos.php
+RedirectMatch 301 ^/blog/?$ /blog.php
+RedirectMatch 301 ^/(.+)\.html$ /
+
+# =======================
+# Página de error personalizada
+# =======================
+ErrorDocument 404 /404.php
+
+# =======================
+# Seguridad básica
+# =======================
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# =======================
+# Sitemap referencia
+# =======================
+<IfModule mod_headers.c>
+  Header set Link "<https://clasesnatacion.es/sitemap.xml>; rel=\"sitemap\""
+</IfModule>

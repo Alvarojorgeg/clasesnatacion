@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Home -->
+  <url>
+    <loc>https://clasesnatacion.es/</loc>
+  </url>
+
+  <!-- Páginas principales -->
+  <url>
+    <loc>https://clasesnatacion.es/precios-clases-natacion-madrid.php</loc>
+  </url>
+  <url>
+    <loc>https://clasesnatacion.es/quienes-somos.php</loc>
+  </url>
+
+  <!-- Blog índice -->
+  <url>
+    <loc>https://clasesnatacion.es/blog.php</loc>
+  </url>
+
+  <!-- Artículos actuales -->
+  <url>
+    <loc>https://clasesnatacion.es/blog/matronatacion-en-madrid.php</loc>
+  </url>
+  <url>
+    <loc>https://clasesnatacion.es/blog/natacion-para-niños-en-madrid.php</loc>
+  </url>
+</urlset>
